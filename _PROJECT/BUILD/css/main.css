@@ -419,6 +419,37 @@ section::after {
   z-index: 998;
 }
 
+.bartop {
+  position: sticky;
+  top: 0;
+  z-index: 9999;
+  background: #C3C3C6;
+  text-align: center;
+  padding: 1rem;
+  color: #1D1D1F;
+  font-size: 1.5rem;
+  line-height: 1.1 !important;
+}
+.bartop > a {
+  color: black;
+  text-decoration: none !important;
+}
+.bartop > a:hover {
+  color: #008BD2;
+}
+
+.bartop + .header.fixed-top {
+  top: auto;
+}
+.bartop + .header.fixed-top ~ .menucatalog,
+.bartop + .header.fixed-top ~ .menuregion,
+.bartop + .header.fixed-top ~ .menumain {
+  top: auto;
+}
+.bartop + .header.fixed-top ~ .menumain {
+  margin-top: 4.4rem;
+}
+
 header {
   position: relative;
   z-index: 9999 !important;

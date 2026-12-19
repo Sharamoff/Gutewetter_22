@@ -349,3 +349,42 @@ section {
 	top: 8rem;
 	z-index: 998;
 }
+
+
+.bartop {
+	position: sticky;
+	top: 0;
+	z-index: 9999;
+	background: $c-gray-invert;
+	text-align: center;
+	padding: 1rem;
+	color: $c-gray;
+	font-size: $font-size-basemed;
+	line-height: $line-height-min !important;
+
+	> a {
+		color: $c-black;
+		text-decoration: none !important;
+
+		&:hover {
+			color: $c-blue;
+		}
+
+	}
+
+}
+
+.bartop + .header.fixed-top {
+	top: auto;
+
+	~ .menucatalog,
+	~ .menuregion,
+	~ .menumain {
+		top: auto;
+	}
+
+	~ .menumain {
+		margin-top: 4.4rem;
+	}
+
+}

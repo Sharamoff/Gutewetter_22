@@ -1021,13 +1021,14 @@ Fancybox.bind('[data-fancybox]', {});
 
 
 
-// контроль ухода со страницы
+// контроль ухода со страницы (отключено, бо заебало)
+/*
 $(document).mouseleave(function(e) {
-  if (e.clientY < 10) {
+  if (e.clientY < 10) {ы
     $("#id_modal-pageclose").modal('show');
   }
 });
-
+*/
 
 
 // поиски
