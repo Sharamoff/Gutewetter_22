@@ -388,3 +388,29 @@ section {
 	}
 
 }
+
+body > .bartop ~ .panel-breadcrumb {
+	position: sticky;
+	top: var(--bartop-height, 0px);
+
+	// Панель теперь сама занимает место над фильтром.
+	+ .sc_productlist-filter {
+		padding-top: 2rem;
+	}
+}
+
+body > .bartop + .header:not(.fixed-top) {
+	position: sticky;
+	top: var(--bartop-height, 0px);
+
+	~ .menucatalog,
+	~ .menuregion,
+	~ .menumain {
+		top: auto;
+		margin-top: 0;
+	}
+
+	~ .panel-breadcrumb {
+		top: calc(var(--bartop-height, 0px) + var(--header-height, 4.4rem));
+	}
+}

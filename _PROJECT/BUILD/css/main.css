@@ -450,6 +450,28 @@ section::after {
   margin-top: 4.4rem;
 }
 
+body > .bartop ~ .panel-breadcrumb {
+  position: sticky;
+  top: var(--bartop-height, 0px);
+}
+body > .bartop ~ .panel-breadcrumb + .sc_productlist-filter {
+  padding-top: 2rem;
+}
+
+body > .bartop + .header:not(.fixed-top) {
+  position: sticky;
+  top: var(--bartop-height, 0px);
+}
+body > .bartop + .header:not(.fixed-top) ~ .menucatalog,
+body > .bartop + .header:not(.fixed-top) ~ .menuregion,
+body > .bartop + .header:not(.fixed-top) ~ .menumain {
+  top: auto;
+  margin-top: 0;
+}
+body > .bartop + .header:not(.fixed-top) ~ .panel-breadcrumb {
+  top: calc(var(--bartop-height, 0px) + var(--header-height, 4.4rem));
+}
+
 header {
   position: relative;
   z-index: 9999 !important;

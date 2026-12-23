@@ -1057,3 +1057,26 @@ function formatOption(option) {
   if (!option.id) return option.text;
   return $('<span><span class="select2-selected-icon">✓</span>' + option.text + '</span>');
 }
+
+// Отступы закреплённой шапки и хлебных крошек.
+(function () {
+  const $bartop = $('body > .bartop');
+  const $header = $bartop.next('.header:not(.fixed-top)');
+  const $panel = $bartop.nextAll('.panel-breadcrumb');
+  if (!$header.length && !$panel.length) return;
+
+  function updateOffsets() {
+    $header.add($panel).css('--bartop-height', $bartop.outerHeight() + 'px');
+    if ($header.length) $panel.css('--header-height', $header.outerHeight() + 'px');
+  }
+
+  updateOffsets();
+  if (window.ResizeObserver) {
+    const observer = new ResizeObserver(updateOffsets);
+    $bartop.add($header).each(function () {
+      observer.observe(this, {box: 'border-box'});
+    });
+  } else {
+    $(window).on('load resize', updateOffsets);
+  }
+})();
